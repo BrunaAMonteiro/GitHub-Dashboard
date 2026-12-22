@@ -101,6 +101,27 @@
     <script type="module">
         const lista = document.getElementById("lista")
 
+        try {
+            const resposta = await fetch("https://api.github.com/users/BrunaAMonteiro/repos");
+
+            console.log("Status:", resposta.status);
+            console.log("Resposta do GitHub:", await resposta.clone().json());
+
+            if (!resposta.ok) {
+              throw new Error(`Erro na API: ${resposta.status}`);
+            }
+
+            const repos = await resposta.json();
+
+            console.log("Repositórios encontrados:", repos);
+
+            // Continue aqui com seu for...
+
+          } catch (erro) {
+            console.error("Erro ao buscar repositórios:", erro);
+            lista.textContent = "Não foi possível carregar os repositórios.";
+          }
+
         const resposta = await fetch("https://api.github.com/users/BrunaAMonteiro/repos");
             const repos = await resposta.json();
 
@@ -123,7 +144,7 @@
 
             
 
-            item.append((` | linguagem: ${texto} | estrelas: ${repo.stargazers_count}`))
+            item.append((`linguagem: ${texto} | estrelas: ${repo.stargazers_count}`))
             item.dataset.language = texto 
             // etiqueta escondida para o filtro
             // dataset é um objeto que permite armazenar informações personalizadas em elementos HTML. Aqui, estamos armazenando a linguagem do repositório como um atributo de dados chamado "language" no elemento <li>.
