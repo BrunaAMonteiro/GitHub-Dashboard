@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Dashboard</title>
+    <style>
+        * { box-sizing: border-box; }
+
+  body {
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #30363d;
+  }
+
+  input, select {
+    background: #0d1117;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 14px;
+    margin: 0 8px 8px 0;
+  }
+
+  input { width: 280px; max-width: 100%; }
+
+  input:focus, select:focus {
+    outline: 2px solid #1f6feb;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  li {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 20px;
+    color: #8b949e;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    transition: 0.2s;
+  }
+
+  li:hover {
+    border-color: #58a6ff;
+    transform: translateY(-3px);
+  }
+
+  a {
+    display: block;
+    color: #58a6ff;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 12px;
+  }
+
+  a:hover { text-decoration: underline; }
+  .controles {
+  display: flex;
+  justify-content: center;   /* centraliza */
+  flex-wrap: wrap;           /* quebra a linha em tela pequena */
+    }
+  
+    </style>
+</head>
+
+<body>
+
+    <h1>Meus repositórios</h1>
+    
+
+    <div class="controles">
+        <input type="text" id="busca" placeholder="Buscar Repositório">
+    <select id="filtro">
+        <option value="">Todas</option>
+        <option value="JavaScript">JavaScript</option>
+        <option value="Vue">Vue</option>
+        <option value="CSS">CSS</option>
+    </select>
+    </div>
+
+    <ul id="lista"></ul>
+    <script type="module">
+        const lista = document.getElementById("lista")
+
+        const resposta = await fetch("https://api.github.com/users/BrunaAMonteiro/repos");
+            const repos = await resposta.json();
+
+        for (const repo of repos) {
+            let texto;
+            if (repo.language === null) {
+                texto = "Sem linguagem";
+            } else {
+                texto = repo.language;
+            }
+            console.log(repo.name, texto);
+
+            const item = document.createElement("li")
+            const link = document.createElement("a")
+            link.href = repo.html_url
+            link.textContent = repo.name
+            link.target = "_blank"
+            link.href = repo.html_url
+            item.appendChild(link)
+
+            
+
+            item.append((` | linguagem: ${texto} | estrelas: ${repo.stargazers_count}`))
+            item.dataset.language = texto 
+            // etiqueta escondida para o filtro
+            // dataset é um objeto que permite armazenar informações personalizadas em elementos HTML. Aqui, estamos armazenando a linguagem do repositório como um atributo de dados chamado "language" no elemento <li>.
+            lista.appendChild(item) 
+        }
+
+        const busca = document.getElementById("busca")
+        const filtro = document.getElementById("filtro")
+
+        function filtrar(){
+            for(const item of lista.children){
+                const nome = item.querySelector("a").textContent.toLowerCase()
+                const passaBusca = nome.includes(busca.value.toLowerCase())
+                const passaFiltro = filtro.value === "" || item.dataset.language === 
+                filtro.value
+                item.hidden = !(passaBusca && passaFiltro)
+            }
+        }
+
+        busca.addEventListener("input", filtrar);
+        filtro.addEventListener("change", filtrar);
+
+    </script>
+
+</body>
+
+</html>
