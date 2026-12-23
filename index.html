@@ -6,79 +6,190 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meu Dashboard</title>
     <style>
-        * { box-sizing: border-box; }
+      :root {
+        --fundo: #1e2130;
+        --cartao: #292D3E;
+        --rosa: #FF8AC4;
+        --lilas: #C7A6FF;
+        --texto: #FFD6E7;
+        --mono: "Cascadia Code", Consolas, monospace;
+      }
+    
+      * {
+        box-sizing: border-box;
+      }
+    
+      body {
+        margin: 0 auto;
+        max-width: 1040px;
+        padding: 190px 24px 64px;
+        min-height: 100vh;
+        color: var(--texto);
+        font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+        /* fundo pontilhado */
+        background: radial-gradient(#c7a6ff26 1px, transparent 1px) 0 0 / 24px 24px, var(--fundo);
+      }
+    
+      /* onda do topo, igual à do perfil */
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 150px;
+        z-index: -1;
+        background: linear-gradient(90deg, var(--rosa), var(--lilas));
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V100C1080 170 720 40 360 100S0 120 0 120Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V100C1080 170 720 40 360 100S0 120 0 120Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+      }
+    
+      h1 {
+        text-align: center;
+        font: 800 clamp(32px, 6vw, 56px)/1.1 var(--mono);
+        margin: 0 0 32px;
+        background: linear-gradient(90deg, var(--rosa), var(--lilas));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+    
+      .controles {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        max-width: 640px;
+        margin: 0 auto 40px;
+      }
+    
+      input,
+      select {
+        background: var(--cartao);
+        color: var(--texto);
+        border: 1px solid #c7a6ff55;
+        border-radius: 999px;
+        padding: 14px 20px;
+        font: 14px var(--mono);
+      }
+    
+      input {
+        flex: 1 1 280px;
+        min-width: 0;
+      }
+    
+      input::placeholder {
+        color: var(--lilas);
+      }
+    
+      input:focus,
+      select:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px #ff8ac466;
+      }
+    
+      ul {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        counter-reset: repo;
+      }
+    
+      /* cada repositório vira uma janelinha */
+      li {
+        counter-increment: repo;
+        position: relative;
+        min-height: 170px;
+        padding: 56px 22px 22px;
+        background: var(--cartao);
+        border: 1px solid #c7a6ff33;
+        border-radius: 14px;
+        font: 13px/1.6 var(--mono);
+        overflow-wrap: anywhere;
+        transition: transform .25s, box-shadow .25s, border-color .25s;
+        animation: surgir .5s backwards;
+      }
+    
+      /* mosaico: alguns cartões maiores */
+        li:nth-child(4n+1), li:nth-child(4n) { grid-column: span 2; }
 
-  body {
-    background: #0d1117;
-    color: #e6edf3;
-    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 48px 20px;
-  }
-
-  h1 {
-    font-size: 28px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #30363d;
-  }
-
-  input, select {
-    background: #0d1117;
-    color: #e6edf3;
-    border: 1px solid #30363d;
-    border-radius: 6px;
-    padding: 10px 12px;
-    font-size: 14px;
-    margin: 0 8px 8px 0;
-  }
-
-  input { width: 280px; max-width: 100%; }
-
-  input:focus, select:focus {
-    outline: 2px solid #1f6feb;
-  }
-
-  ul {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-  }
-
-  li {
-    background: #161b22;
-    border: 1px solid #30363d;
-    border-radius: 10px;
-    padding: 20px;
-    color: #8b949e;
-    font-size: 13px;
-    overflow-wrap: anywhere;
-    transition: 0.2s;
-  }
-
-  li:hover {
-    border-color: #58a6ff;
-    transform: translateY(-3px);
-  }
-
-  a {
-    display: block;
-    color: #58a6ff;
-    font-size: 16px;
-    font-weight: 600;
-    text-decoration: none;
-    margin-bottom: 12px;
-  }
-
-  a:hover { text-decoration: underline; }
-  .controles {
-  display: flex;
-  justify-content: center;   /* centraliza */
-  flex-wrap: wrap;           /* quebra a linha em tela pequena */
-    }
-  
+      /* se o último ficar sozinho na linha, ocupa ela inteira */
+      li:last-child:nth-child(4n+1),
+      li:last-child:nth-child(4n+3) { grid-column: 1 / -1; }
+    
+      /* três bolinhas da janela */
+      li::before {
+        content: "";
+        position: absolute;
+        top: 18px;
+        left: 22px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--rosa);
+        box-shadow: 16px 0 var(--lilas), 32px 0 var(--texto);
+      }
+    
+      /* número do projeto */
+      li::after {
+        content: counter(repo, decimal-leading-zero);
+        position: absolute;
+        top: 8px;
+        right: 18px;
+        font-size: 32px;
+        font-weight: 800;
+        color: #c7a6ff30;
+      }
+    
+      li:hover {
+        transform: translateY(-6px) rotate(-.6deg);
+        border-color: var(--rosa);
+        box-shadow: 8px 8px 0 var(--lilas);
+      }
+    
+      a {
+        display: block;
+        margin-bottom: 14px;
+        color: var(--rosa);
+        font-size: 18px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+    
+      a::before {
+        content: "> ";
+        color: var(--lilas);
+      }
+    
+      a:hover {
+        text-decoration: underline;
+      }
+    
+      @keyframes surgir {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+      }
+    
+      @media (max-width: 720px) {
+        ul {
+          grid-template-columns: 1fr;
+        }
+    
+        li:nth-child(n) {
+          grid-column: auto;
+        }
+      }
+    
+      @media (prefers-reduced-motion: reduce) {
+        li {
+          animation: none;
+          transition: none;
+        }
+      }
     </style>
 </head>
 
@@ -92,8 +203,10 @@
     <select id="filtro">
         <option value="">Todas</option>
         <option value="JavaScript">JavaScript</option>
+        <option value="TypeScript">TypeScript</option>
         <option value="Vue">Vue</option>
-        <option value="CSS">CSS</option>
+        <option value="HTML">Html</option>
+        <option value="CSS">Css</option>
     </select>
     </div>
 
@@ -144,7 +257,7 @@
 
             
 
-            item.append((`linguagem: ${texto} | estrelas: ${repo.stargazers_count}`))
+            item.append((`Linguagem: ${texto} | estrelas: ${repo.stargazers_count}`))
             item.dataset.language = texto 
             // etiqueta escondida para o filtro
             // dataset é um objeto que permite armazenar informações personalizadas em elementos HTML. Aqui, estamos armazenando a linguagem do repositório como um atributo de dados chamado "language" no elemento <li>.
