@@ -2,7 +2,7 @@
 
 Painel que reúne meus repositórios do GitHub em um só lugar, com busca, filtro por linguagem e um visual inspirado em janelas de código.
 
-![Tela do dashboard](print.png)
+![Tela do dashboard](meus-repos.png)
 
 ## Funcionalidades
 
